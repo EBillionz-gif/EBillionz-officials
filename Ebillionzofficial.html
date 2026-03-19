@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBillionz</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0a0a0a;color:white}
+
+header{padding:15px;display:flex;justify-content:space-between;background:#000;position:fixed;width:100%;top:0;z-index:1000}
+nav a{color:white;margin-left:15px;text-decoration:none}
+
+.hero{position:relative;height:100vh;background:url('https://i.ibb.co/DDNk7q1p/image.jpg') center/cover no-repeat;display:flex;justify-content:center;align-items:center;text-align:center}
+.overlay{position:absolute;width:100%;height:100%;background:rgba(0,0,0,0.6)}
+.hero-content{position:relative;z-index:2}
+
+.btn{margin-top:15px;padding:10px 20px;background:red;color:white;border:none;border-radius:20px}
+
+.section{padding:80px 20px;text-align:center}
+iframe{width:100%;height:200px;border:none;margin-top:20px}
+
+.gallery{display:grid;gap:15px}
+.img-box{position:relative}
+.img-box img{width:100%;border-radius:10px}
+.img-text{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,0.7);padding:6px;border-radius:6px}
+
+input,textarea{width:90%;padding:10px;margin:10px 0;border:none;border-radius:5px}
+
+.socials button{margin:10px;padding:10px;background:red;color:white;border:none}
+
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);justify-content:center;align-items:center}
+.modal-content{background:#111;padding:20px;border-radius:10px;text-align:center}
+
+footer{text-align:center;padding:20px;background:#000}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>EBillionz</h2>
+<nav>
+<a href="#about">About</a>
+<a href="#music">Music</a>
+<a href="#contact">Contact</a>
+<a href="#booking">Book</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="overlay"></div>
+<div class="hero-content">
+<h1>EBillionz</h1>
+<p>Afro & Hip-Hop Artist • Abuja, Nigeria</p>
+<button class="btn" onclick="document.getElementById('music').scrollIntoView()">Listen</button>
+</div>
+</section>
+
+<section id="about" class="section">
+<h2>About</h2>
+<p>EBillionz is an upcoming Afro & Hip-Hop artist from Abuja, Nigeria.</p>
+</section>
+
+<section id="music" class="section">
+<h2>Music</h2>
+<iframe src="https://open.spotify.com/embed/artist/3J4quLnT06CzQYMXYvyyAW"></iframe>
+</section>
+
+<section class="section">
+<h2>Audiomack</h2>
+<button onclick="window.open('https://audiomack.com/ebillionz-1')">Open Audiomack</button>
+</section>
+
+<section class="section gallery">
+<h2>Gallery</h2>
+
+<div class="img-box">
+<img src="https://i.ibb.co/MxjGPXFc/image.jpg">
+<div class="img-text">Street Energy</div>
+</div>
+
+<div class="img-box">
+<img src="https://i.ibb.co/gbvqPDq8/image.jpg">
+<div class="img-text">Real Vibes</div>
+</div>
+
+<div class="img-box">
+<img src="https://i.ibb.co/h1hyDv0L/image.jpg">
+<div class="img-text">EBillionz Lifestyle</div>
+</div>
+
+</section>
+
+<section class="section">
+<h2>Support Me</h2>
+<button class="btn" onclick="openModal()">Support</button>
+</section>
+
+<div class="modal" id="supportModal">
+<div class="modal-content">
+<h3>Support EBillionz</h3>
+<p>Bank Name: Your Bank</p>
+<p>Account Name: EBillionz</p>
+<p>Account Number: 0000000000</p>
+<button onclick="closeModal()">Close</button>
+</div>
+</div>
+
+<!-- BOOKING FORM -->
+<section id="booking" class="section">
+<h2>Book Me</h2>
+
+<form id="bookingForm">
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Your Email" required>
+<textarea name="booking" placeholder="Booking details"></textarea>
+<button class="btn" type="submit">Send</button>
+</form>
+
+<p id="bookingStatus"></p>
+
+</section>
+
+<!-- MESSAGE FORM -->
+<section id="contact" class="section">
+<h2>Message Me</h2>
+
+<form id="contactForm">
+<input type="text" name="name" placeholder="Your Name" required>
+<textarea name="message" placeholder="Write message"></textarea>
+<button class="btn" type="submit">Send</button>
+</form>
+
+<p id="status"></p>
+
+<div class="socials">
+<button onclick="window.open('https://www.instagram.com/ebillionzofficial')">Instagram</button>
+<button onclick="window.open('https://audiomack.com/ebillionz-1')">Audiomack</button>
+<button onclick="window.open('https://open.spotify.com/artist/3J4quLnT06CzQYMXYvyyAW')">Spotify</button>
+</div>
+</section>
+
+<footer>
+<p>© 2026 EBillionz</p>
+</footer>
+
+<script>
+// MESSAGE FORM
+document.getElementById("contactForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+let formData = new FormData(this);
+
+fetch("https://formspree.io/f/meerngrb", {
+method: "POST",
+body: formData,
+headers: { 'Accept': 'application/json' }
+}).then(response => {
+if(response.ok){
+document.getElementById("status").innerHTML = "✅ Message sent!";
+this.reset();
+}else{
+document.getElementById("status").innerHTML = "❌ Error sending";
+}
+});
+});
+
+// BOOKING FORM
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+let formData = new FormData(this);
+
+fetch("https://formspree.io/f/meerngrb", {
+method: "POST",
+body: formData,
+headers: { 'Accept': 'application/json' }
+}).then(response => {
+if(response.ok){
+document.getElementById("bookingStatus").innerHTML = "✅ Booking sent!";
+this.reset();
+}else{
+document.getElementById("bookingStatus").innerHTML = "❌ Error";
+}
+});
+});
+
+// SUPPORT MODAL
+function openModal(){
+document.getElementById('supportModal').style.display='flex';
+}
+function closeModal(){
+document.getElementById('supportModal').style.display='none';
+}
+</script>
+
+</body>
+</html>
